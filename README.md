@@ -8,7 +8,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-22d3ee.svg)](./LICENSE)
 [![Skill Version](https://img.shields.io/badge/Skill-v1.2%20Portable-818cf8.svg)](./skills/music-mashup-studio/SKILL.md)
-[![Audio Showcase](https://img.shields.io/badge/SoundCloud-Evolution%20EP%20(4%2F7%20Live)-ff5500.svg)](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)
+[![NetEase Cloud Music Podcast](https://img.shields.io/badge/NetEase%20Podcast-Full%207%2F7%20Live-e60026.svg)](https://music.163.com/djradio?id=1606729994)
+[![SoundCloud Showcase](https://img.shields.io/badge/SoundCloud-Evolution%20EP%20(4%2F7%20Live)-ff5500.svg)](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%20--%203.12-34d399.svg)](#2-local-audio-toolchain-setup)
 
 **English** | [简体中文](./README.zh-CN.md)
@@ -33,9 +34,8 @@ Most AI music tools either generate opaque black-box audio (where you cannot fix
 
 Hear how the agent evolved from basic local splicing (Level 1) to extracting two unreleased DJ-set IDs and orchestrating a full harmonic male/female duet mashup (Level 6):
 
-> **SoundCloud EP**: [**Antigravity Music Mashup Studio — Evolution (Levels 1–6)**](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)
->
-> *Transparency note: **4 of 7 tracks are publicly streamable** (`Level 2B`, `Level 4`, `Level 5`, `Level 6`). Three early exact remakes (`Level 1`, `Level 2A`, `Level 3`) were automatically restricted by major-label Content ID (Atlantic, Spinnin' Records, RBMG/Def Jam). We respect rights holders and do not attempt to evade Content ID; the full engineering breakdowns of all 7 tracks across Levels 1–6 are documented in [docs/evolution-showcase.md](./docs/evolution-showcase.md).*
+> - **NetEase Cloud Music Podcast (Complete 7/7 Tracks Live)**: [**Antigravity Music Mashup Studio — Levels 1–6 Full Podcast**](https://music.163.com/djradio?id=1606729994) — *All 7 tracks (`Level 1` through `Level 6`) are uploaded and playable in full.*
+> - **SoundCloud EP (4/7 Tracks Live)**: [**Antigravity Music Mashup Studio — Evolution (Levels 1–6)**](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) — *`Level 2B`, `Level 4`, `Level 5`, and `Level 6` are publicly streamable. Three early exact remakes (`Level 1`, `Level 2A`, `Level 3`) were restricted by major-label Content ID on SoundCloud (Atlantic, Spinnin' Records, RBMG/Def Jam) and can be heard in full on the NetEase Cloud Music podcast above.*
 
 <div align="center">
   <img src="./docs/assets/evolution_metrics.png" alt="Verified Acoustic Engineering Metrics" width="100%" />
@@ -43,15 +43,15 @@ Hear how the agent evolved from basic local splicing (Level 1) to extracting two
 
 ### Evolution at a Glance
 
-| Stage | Challenge Type | Key Engineering & Aesthetic Breakthrough | SoundCloud |
+| Stage | Challenge Type | Key Engineering & Aesthetic Breakthrough | Listen |
 |---|---|---|---|
-| **Level 1** | Local Stem Remake | Built local FP32 `BS-Roformer-1297` GPU pipeline & exact inverse-gain calibration | *Restricted (Atlantic)* |
-| **Level 2A** | Self-Sourced Remake (Low Shift) | Established **Zero Unintentional Vocal Overlap** & **DJ Extended Intro/Outro** rules | *Restricted (Spinnin')* |
-| **Level 2B** | Large Tempo & Pitch Shift Remake | Eliminated Rubber Band `-q` hollow blur via **`-3 -F --pitch-hq --centre-focus`** | [Live](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
-| **Level 3** | Noisy Live-Set Bootleg Remake | Rescued live club recording, preserved expressive vocal pickups, banned late-Outro jump-scares | *Restricted (Def Jam)* |
-| **Level 4** | Zero-Reference Cross-Genre Mashup | Solved **One-Song Cohesion**, **Pure Single-Foundation Drops**, and per-section **FFmpeg WSOLA `atempo`** for drifting live-band vocals (no over-`deverb` collapse!) | [Live](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
-| **Level 5** | Open-Ended Unreleased DJ-Set ID Mashup | Uncovered **Drop-end crash-boom looping bug**, enforced `< 5 ms` True Beat 1 lock & progressive DJ Extended Intros | [Live](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
-| **Level 6** | Dual-ID Male/Female Duet Mashup | Extracted two unreleased DJ-set IDs with **12-semitone chroma scan (`d=+4 → -2/+2 st`)**, Breakdown Midrange headroom carving, bit-exact 4-band stitching, same-source Drop 2 real-drum Outro & beat-locked atmospheric echo fade-out | [Live](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
+| **Level 1** | Local Stem Remake | Built local FP32 `BS-Roformer-1297` GPU pipeline & exact inverse-gain calibration | [NetEase](https://music.163.com/djradio?id=1606729994) |
+| **Level 2A** | Self-Sourced Remake (Low Shift) | Established **Zero Unintentional Vocal Overlap** & **DJ Extended Intro/Outro** rules | [NetEase](https://music.163.com/djradio?id=1606729994) |
+| **Level 2B** | Large Tempo & Pitch Shift Remake | Eliminated Rubber Band `-q` hollow blur via **`-3 -F --pitch-hq --centre-focus`** | [NetEase](https://music.163.com/djradio?id=1606729994) · [SoundCloud](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
+| **Level 3** | Noisy Live-Set Bootleg Remake | Rescued live club recording, preserved expressive vocal pickups, banned late-Outro jump-scares | [NetEase](https://music.163.com/djradio?id=1606729994) |
+| **Level 4** | Zero-Reference Cross-Genre Mashup | Solved **One-Song Cohesion**, **Pure Single-Foundation Drops**, and per-section **FFmpeg WSOLA `atempo`** for drifting live-band vocals (no over-`deverb` collapse!) | [NetEase](https://music.163.com/djradio?id=1606729994) · [SoundCloud](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
+| **Level 5** | Open-Ended Unreleased DJ-Set ID Mashup | Uncovered **Drop-end crash-boom looping bug**, enforced `< 5 ms` True Beat 1 lock & progressive DJ Extended Intros | [NetEase](https://music.163.com/djradio?id=1606729994) · [SoundCloud](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
+| **Level 6** | Dual-ID Male/Female Duet Mashup | Extracted two unreleased DJ-set IDs with **12-semitone chroma scan (`d=+4 → -2/+2 st`)**, Breakdown Midrange headroom carving, bit-exact 4-band stitching, same-source Drop 2 real-drum Outro & beat-locked atmospheric echo fade-out | [NetEase](https://music.163.com/djradio?id=1606729994) · [SoundCloud](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
 
 Read the complete story, human-ear critique logs, and before/after forensic metrics in **[docs/evolution-showcase.md](./docs/evolution-showcase.md)**.
 
@@ -173,7 +173,8 @@ music-mashup-studio/
 ├── LICENSE                                          # MIT License
 ├── .gitignore                                       # Blocks all audio & model weight binaries
 ├── docs/
-│   ├── evolution-showcase.md                        # Deep-dive chronicle of Levels 1 → 6
+│   ├── evolution-showcase.md                        # Deep-dive chronicle of Levels 1 → 6 (EN)
+│   ├── evolution-showcase.zh-CN.md                  # Deep-dive chronicle of Levels 1 → 6 (ZH)
 │   └── assets/
 │       ├── cover.jpg                                # Showcase EP cover art
 │       └── evolution_metrics.png                    # Verified Level 6 acoustic engineering proof
@@ -200,3 +201,10 @@ music-mashup-studio/
 ## License
 
 Released under the [MIT License](./LICENSE) — Copyright (c) 2026 UceyL1n.
+
+---
+
+## Acknowledgements
+
+- Special thanks to **Yanzhe Wang** (**SJTU-SAI**) for offering pivotal, deeply insightful **Aesthetic Appreciation** throughout the iterative refinement of this project, directly sharpening the model's musical sensibility and arrangement standards.
+- Special thanks to music producer **Falling_Starr**, whose *2026 End of The Year Mix (EOYM)* sparked the inspiration to explore how frontier multimodal models can process—and genuinely *appreciate*—music, and whose taste-driven, benchmark-grade mashups provided invaluable creative references ([NetEase Cloud Music Artist Profile](https://music.163.com/#/user/home?id=3390550483)).

@@ -8,6 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-22d3ee.svg)](./LICENSE)
 [![Skill Version](https://img.shields.io/badge/Skill-v1.2%20Portable-818cf8.svg)](./skills/music-mashup-studio/SKILL.md)
+[![网易云音乐播客](https://img.shields.io/badge/网易云播客-全集%207%2F7%20完整可听-e60026.svg)](https://music.163.com/djradio?id=1606729994)
 [![SoundCloud 作品集](https://img.shields.io/badge/SoundCloud-进化史%20EP%20(4%2F7%20可试听)-ff5500.svg)](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%20--%203.12-34d399.svg)](#2-本地音频工具链配置)
 
@@ -29,13 +30,12 @@
 
 ---
 
-## 试听：六大关卡进化作品集（SoundCloud）
+## 试听：六大关卡进化作品集（网易云音乐播客 / SoundCloud）
 
 用耳朵见证 AI 如何从“基础本地剪辑”（Level 1）一步步进化为“拆解 DJ 现场两首未发布 ID 并编排和声级双 ID 男女对唱 Mashup”（Level 6）：
 
-> **SoundCloud 专辑直达**：[**Antigravity Music Mashup Studio — Evolution (Levels 1–6)**](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)
->
-> *透明说明：全部 6 大关卡共 7 首实测成果中，**4 首已在 SoundCloud 公开试听**（`Level 2B`、`Level 4`、`Level 5`、`Level 6`）。早期 3 首高度还原的商业厂牌复刻曲目（`Level 1`、`Level 2A`、`Level 3`）触发了大厂牌自动音频指纹（Atlantic、Spinnin' Records、RBMG/Def Jam）而被下架。我们尊重版权方，不申诉也不绕过指纹检测；全部 7 首作品的完整工程拆解均记录于 [docs/evolution-showcase.md](./docs/evolution-showcase.md)。*
+> - **网易云音乐播客（全集 7/7 完整可播）**：[**Antigravity Music Mashup Studio — Level 1–6 完整作品集**](https://music.163.com/djradio?id=1606729994) — *包含从 `Level 1` 到 `Level 6` 的全部 7 首实测成品，均可直接在线播放。*
+> - **SoundCloud 国际试听（4/7 公开试听）**：[**Antigravity Music Mashup Studio — Evolution (Levels 1–6)**](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) — *其中 `Level 2B`、`Level 4`、`Level 5`、`Level 6` 可公开试听；早期 3 首商业厂牌复刻曲目（`Level 1`、`Level 2A`、`Level 3`）在 SoundCloud 触发了自动音频指纹（Atlantic、Spinnin' Records、RBMG/Def Jam），完整版请前往上方网易云音乐播客收听。*
 
 <div align="center">
   <img src="./docs/assets/evolution_metrics.png" alt="Level 6 真实声学工程指标实测图" width="100%" />
@@ -43,17 +43,17 @@
 
 ### 六大进化关卡总览
 
-| 关卡 | 挑战命题 | 核心工程与音乐审美突破 | SoundCloud 状态 |
+| 关卡 | 挑战命题 | 核心工程与音乐审美突破 | 试听直达 |
 |---|---|---|---|
-| **Level 1** | 给定原曲基础复刻 | 搭建本地 FP32 `BS-Roformer-1297` 分轨与精确最小二乘逆增益校准流程 | *受厂牌指纹限制* |
-| **Level 2A** | 无素材自寻音源复刻（微调速） | 确立 **“禁止无意人声叠唱”** 与 **“完整 DJ Extended Intro/Outro”** 两大长期铁律 | *受厂牌指纹限制* |
-| **Level 2B** | 跨速跨调高难复刻 | 揪出 Rubber Band `-q` 导致的发虚水声，确立 **`-3 -F --pitch-hq --centre-focus`** 黄金参数 | [可试听](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
-| **Level 3** | 噪杂现场录像 Bootleg 复刻 | 克服现场底噪，保留灵动人声叹词与气口，确立“禁止 Outro 末尾突兀惊吓人声”规范 | *受厂牌指纹限制* |
-| **Level 4** | 零参考跨语种/跨曲风命题创作 | 确立 **“一首歌整体感”**、**“纯净单基底 Drop”**；放弃过度 `deverb`，用分段 **FFmpeg WSOLA `atempo`** 挽救真人乐队变速漂移人声 | [可试听](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
-| **Level 5** | 开放式未发布 DJ-Set ID 创作 | 彻底根治 **Drop 尾音爆炸小节循环重音**，建立 `< 5 ms` 真 Beat 1 对拍与递进式 DJ Intro | [可试听](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
-| **Level 6** | 双 ID 男女对唱原创 Mashup | 剥离 DJ-Set 两首未发布 ID，完成 **12 半音逐小节色度扫描 (`d=+4 → -2/+2 st`)**、精确四频段无缝过渡、管弦过渡段中频动态让位、用 Drop 2 自身真实鼓组消除串歌及严格踩拍氛围回声淡出 | [可试听](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
+| **Level 1** | 给定原曲基础复刻 | 搭建本地 FP32 `BS-Roformer-1297` 分轨与精确最小二乘逆增益校准流程 | [网易云](https://music.163.com/djradio?id=1606729994) |
+| **Level 2A** | 无素材自寻音源复刻（微调速） | 确立 **“禁止无意人声叠唱”** 与 **“完整 DJ Extended Intro/Outro”** 两大长期铁律 | [网易云](https://music.163.com/djradio?id=1606729994) |
+| **Level 2B** | 跨速跨调高难复刻 | 揪出 Rubber Band `-q` 导致的发虚水声，确立 **`-3 -F --pitch-hq --centre-focus`** 黄金参数 | [网易云](https://music.163.com/djradio?id=1606729994) · [SoundCloud](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
+| **Level 3** | 噪杂现场录像 Bootleg 复刻 | 克服现场底噪，保留灵动人声叹词与气口，确立“禁止 Outro 末尾突兀惊吓人声”规范 | [网易云](https://music.163.com/djradio?id=1606729994) |
+| **Level 4** | 零参考跨语种/跨曲风命题创作 | 确立 **“一首歌整体感”**、**“纯净单基底 Drop”**；放弃过度 `deverb`，用分段 **FFmpeg WSOLA `atempo`** 挽救真人乐队变速漂移人声 | [网易云](https://music.163.com/djradio?id=1606729994) · [SoundCloud](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
+| **Level 5** | 开放式未发布 DJ-Set ID 创作 | 彻底根治 **Drop 尾音爆炸小节循环重音**，建立 `< 5 ms` 真 Beat 1 对拍与递进式 DJ Intro | [网易云](https://music.163.com/djradio?id=1606729994) · [SoundCloud](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
+| **Level 6** | 双 ID 男女对唱原创 Mashup | 剥离 DJ-Set 两首未发布 ID，完成 **12 半音逐小节色度扫描 (`d=+4 → -2/+2 st`)**、精确四频段无缝过渡、管弦过渡段中频动态让位、用 Drop 2 自身真实鼓组消除串歌及严格踩拍氛围回声淡出 | [网易云](https://music.163.com/djradio?id=1606729994) · [SoundCloud](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
 
-查看每一关的详细听感痛点、声学定位过程与改版前后实测数据：**[docs/evolution-showcase.md](./docs/evolution-showcase.md)**。
+查看每一关的详细听感痛点、声学定位过程与改版前后实测数据：**[docs/evolution-showcase.zh-CN.md](./docs/evolution-showcase.zh-CN.md)**（[English Version](./docs/evolution-showcase.md)）。
 
 ---
 
@@ -172,7 +172,8 @@ music-mashup-studio/
 ├── LICENSE                                          # MIT 开源协议
 ├── .gitignore                                       # 严格屏蔽所有音频与模型权重文件
 ├── docs/
-│   ├── evolution-showcase.md                        # Level 1 → Level 6 六大关卡进化纪实
+│   ├── evolution-showcase.md                        # Level 1 → Level 6 六大关卡进化纪实（英文）
+│   ├── evolution-showcase.zh-CN.md                  # Level 1 → Level 6 六大关卡进化纪实（简体中文）
 │   └── assets/
 │       ├── cover.jpg                                # 进化作品集 EP 封面
 │       └── evolution_metrics.png                    # Level 6 真实声学工程指标实测图
@@ -199,3 +200,10 @@ music-mashup-studio/
 ## 开源协议
 
 基于 [MIT License](./LICENSE) 开源 — Copyright (c) 2026 UceyL1n。
+
+---
+
+## 致谢
+
+- 衷心感谢来自 **SJTU-SAI** 的**王彦哲**同学，在迭代过程中提供了关键且深刻的 **Aesthetic Appreciation**（音乐审美洞见），极大地推动了模型混音审美与本 Skill 工作流的持续进化。
+- 衷心感谢音乐制作人 **Falling_Starr**——其创作的 *2026 End of The Year Mix (EOYM)* 启发了我关于“当今前沿多模态模型如何深度处理、乃至在一定程度上真正‘品鉴’音乐”的探索；同时，他也提供了诸多极具审美水准的 Mashup 范本作为宝贵的对照参考（音乐人主页：[网易云音乐 · Falling_Starr](https://music.163.com/#/user/home?id=3390550483)）。

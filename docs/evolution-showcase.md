@@ -1,8 +1,11 @@
 # Evolution Showcase — From Basic Splicing to Dual-ID Duet Mashups (Levels 1 → 6)
 
+**English** | [简体中文](./evolution-showcase.zh-CN.md)
+
 This document chronicles the six progressive real-world production challenges used to stress-test, critique, and refine **`music-mashup-studio` (v1.2)**. Every rule in [`SKILL.md`](../skills/music-mashup-studio/SKILL.md) and [`dsp-and-troubleshooting.md`](../skills/music-mashup-studio/references/dsp-and-troubleshooting.md) traces directly back to a real musical or acoustic failure caught by human ears in one of these stages.
 
-- **Public Audio Compilation (4/7 tracks live)**: [Antigravity Music Mashup Studio — Evolution (Levels 1–6) on SoundCloud](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)
+- **NetEase Cloud Music Podcast (Complete 7/7 Tracks Live)**: [Antigravity Music Mashup Studio — Levels 1–6 Full Podcast](https://music.163.com/djradio?id=1606729994)
+- **SoundCloud EP (4/7 Tracks Live)**: [Antigravity Music Mashup Studio — Evolution (Levels 1–6)](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)
 - **Acoustic Verification Summary**:
 
 <div align="center">
@@ -18,7 +21,7 @@ This document chronicles the six progressive real-world production challenges us
 - **Engineering Breakthrough**:
   - Replaced crude EQ filtering with a local GPU pipeline powered by **FP32 `BS-Roformer-1297` (`overlap=8`)**.
   - Introduced **exact least-squares inverse gain calibration** (`scale = dot(ref, vox+inst) / dot(vox+inst, vox+inst)`), pushing reconstruction residual below `-50 dB` (`-54.07 dB` verified on Level 6) so recombined stems stay faithful to the studio master.
-- **SoundCloud Status**: Auto-restricted by Atlantic Records automated Content ID.
+- **Listen**: [NetEase Cloud Music Podcast (Full)](https://music.163.com/djradio?id=1606729994) *(Auto-restricted by Atlantic Records Content ID on SoundCloud)*
 
 ---
 
@@ -30,10 +33,10 @@ This document chronicles the six progressive real-world production challenges us
 - **Rules Forged**:
   1. **Zero Unintentional Vocal Overlap** — Hard-enforce `0.0 ms` simultaneous active lead vocals (`>-28 dB`) unless explicitly arranged as a duet.
   2. **Complete DJ-Mixable Extended Intro & Outro** — Always hunt for official Extended Mixes or craft clean progressive Intro/Outro extensions rather than copying clipped DJ-set durations.
-- **SoundCloud Status**: Auto-restricted by Spinnin' Records automated Content ID.
+- **Listen**: [NetEase Cloud Music Podcast (Full)](https://music.163.com/djradio?id=1606729994) *(Auto-restricted by Spinnin' Records Content ID on SoundCloud)*
 
 ### Level 2B (Large Tempo & Pitch Shift Remake)
-- **Track**: *Owl City vs. Avicii - The Saltwater Days (Falling Starr Mashup) [Antigravity Remake]* — **[Live on SoundCloud](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)**
+- **Track**: *Owl City vs. Avicii - The Saltwater Days (Falling Starr Mashup) [Antigravity Remake]* — **[NetEase Podcast](https://music.163.com/djradio?id=1606729994)** · **[SoundCloud](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)**
 - **Human-Ear Critique**: After `01:33`, the stretched lead vocal sounded noticeably blurrier than Level 2A.
 - **Forensic DSP Root Cause**:
   - Passing Rubber Band's `-q` (quick/low-latency) flag plus aggressive spectral processing degraded sustained vowels during large pitch/tempo shifts.
@@ -52,13 +55,13 @@ This document chronicles the six progressive real-world production challenges us
 - **Rules Forged**:
   - **Expressive Vocal Richness**: Keep lively pickups, ad-libs, and rap hooks whenever they lock cleanly on beat; build richer multi-layered Intro/Outro textures instead of bare loops.
   - **No Late-Outro Jump-Scares**: Raw lead vocals must end cleanly with the final climax (`0.0 ms` raw lead vocal inside the fading Outro).
-- **SoundCloud Status**: Auto-restricted by RBMG/Def Jam automated Content ID.
+- **Listen**: [NetEase Cloud Music Podcast (Full)](https://music.163.com/djradio?id=1606729994) *(Auto-restricted by RBMG/Def Jam Content ID on SoundCloud)*
 
 ---
 
 ## Stage 4 — Level 4: Zero-Reference Cross-Genre Creation (Progressive House × Mandopop Rock)
 
-- **Track**: *Martin Garrix feat. Bonn vs. Escape Plan - No Sleep vs. 夜空中最亮的星 (DubVision Extended Mix) [Antigravity Mashup]* — **[Live on SoundCloud](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)**
+- **Track**: *Martin Garrix feat. Bonn vs. Escape Plan - No Sleep vs. 夜空中最亮的星 (DubVision Extended Mix) [Antigravity Mashup]* — **[NetEase Podcast](https://music.163.com/djradio?id=1606729994)** · **[SoundCloud](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)**
 - **Challenge**: Zero reference mashup—invent an original musical arrangement fusing a `128 BPM` festival Progressive House Extended Mix with an acoustic/rock Mandopop anthem recorded by a live band.
 - **Human-Ear Critiques (3 Critical Rounds)**:
   1. **Medley Syndrome (`0:46–0:47`)**: Playing Song A's familiar Intro/Verse and then suddenly dropping into Song B's iconic Intro sounded like a jarring playlist switch—an aesthetic/identity flaw rather than a beat-grid bug.
@@ -75,7 +78,7 @@ This document chronicles the six progressive real-world production challenges us
 
 ## Stage 5 — Level 5: Open-Ended Mashup From an Unreleased DJ-Set ID
 
-- **Track**: *Vicetone vs. Avicii - ID 2 vs. Waiting For Love (Antigravity Mashup)* — **[Live on SoundCloud](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)**
+- **Track**: *Vicetone vs. Avicii - ID 2 vs. Waiting For Love (Antigravity Mashup)* — **[NetEase Podcast](https://music.163.com/djradio?id=1606729994)** · **[SoundCloud](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)**
 - **Challenge**: Zero prompt constraints—extract an unreleased ID directly from Vicetone's *2026 End of The Year Mix*, pick a compatible EDM counterpart from scratch, and produce a full Extended Mashup.
 - **Human-Ear Critiques**:
   1. Early global vocal timing rushed the beat; repeating `~2s` heavy booms appeared every 8 bars (`~15s`) throughout the Intro, Breakdown, and Outro.
@@ -90,7 +93,7 @@ This document chronicles the six progressive real-world production challenges us
 
 ## Stage 6 — Level 6: Dual-ID Orchestral Male/Female Duet Mashup (Flagship Validation)
 
-- **Track**: *Vicetone - Kids Again vs. Last Of Us (ID3 vs. ID4) [Antigravity Mashup]* — **[Live on SoundCloud](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)**
+- **Track**: *Vicetone - Kids Again vs. Last Of Us (ID3 vs. ID4) [Antigravity Mashup]* — **[NetEase Podcast](https://music.163.com/djradio?id=1606729994)** · **[SoundCloud](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)**
 - **Challenge**: Extract two unreleased IDs directly from a live year-end DJ mix (`ID3` at `125.000 BPM / Bm` male vocal + `ID4` at `131.9642 BPM / Gm` female vocal + orchestral strings, complete with DJ-set tempo drift and next-track Outro bleed) and fuse them into one seamless `128.000 BPM` festival Extended Mashup with an orchestral string bridge between Drop 1 and Drop 2.
 
 ### Quantitative Engineering Highlights (All Verified Real Measurements)
