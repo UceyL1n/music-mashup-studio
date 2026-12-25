@@ -7,6 +7,7 @@
 **面向 AI 编程智能体的确定性、母带级音乐 Mashup 与 DJ Extended Mix 全流程制作规范与工具套件。**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-22d3ee.svg)](./LICENSE)
+[![Release](https://img.shields.io/badge/Release-v1.1.0-38bdf8.svg)](./CHANGELOG.md)
 [![Skill Version](https://img.shields.io/badge/Skill-v1.2%20Portable-818cf8.svg)](./skills/music-mashup-studio/SKILL.md)
 [![网易云音乐播客](https://img.shields.io/badge/网易云播客-全集%207%2F7%20完整可听-e60026.svg)](https://music.163.com/djradio?id=1606729994)
 [![SoundCloud 作品集](https://img.shields.io/badge/SoundCloud-进化史%20EP%20(4%2F7%20可试听)-ff5500.svg)](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)
@@ -159,7 +160,7 @@ python skills/music-mashup-studio/scripts/check_env.py
 |---|---|---|
 | [`check_env.py`](./skills/music-mashup-studio/scripts/check_env.py) | 自动探测 Python、PyTorch 硬件后端（CUDA/MPS/CPU）、依赖库、`ffmpeg`、`rubberband-r3` 与已缓存 AI 模型（支持 `--json`） | `python skills/music-mashup-studio/scripts/check_env.py --models-dir ./models` |
 | [`separate_stems.py`](./skills/music-mashup-studio/scripts/separate_stems.py) | 全 FP32 精度 `BS-Roformer-1297`（`overlap=8`）人声/伴奏分离 + 最小二乘精确逆增益校准（`residual <= -28 dB`），可选 `--four-stem` 仅对纯伴奏跑 `HTDemucs-FT` 四轨分离 | `python skills/music-mashup-studio/scripts/separate_stems.py raw.wav --out-dir ./stems --tag track_a --four-stem` |
-| [`analyze_mashup_pair.py`](./skills/music-mashup-studio/scripts/analyze_mashup_pair.py) | 底鼓上升沿线性回归真 BPM 测算（FFT 自相关）、Krumhansl-Schmuckler + Camelot 调性识别、全曲 12 半音逐小节色度移调扫描（`d = sB - sA`）并推荐最小对称 `±st` 方案 | `python skills/music-mashup-studio/scripts/analyze_mashup_pair.py track_a.wav track_b.wav` |
+| [`analyze_mashup_pair.py`](./skills/music-mashup-studio/scripts/analyze_mashup_pair.py) | **v1.1.0**：全格式直读（支持 `.m4a`/`.aac`/`.webm` 自动 FFmpeg 管道解码）、`65–180 BPM` 底鼓/谱通量双模式测速与 16 小节滑窗飘速告警、低音根音加权大小调区分 + 分段和弦映射，以及 12 半音对称 `±st` 移调扫描 | `python skills/music-mashup-studio/scripts/analyze_mashup_pair.py track_a.wav track_b.wav` |
 | [`dsp_utils.py`](./skills/music-mashup-studio/scripts/dsp_utils.py) | 可导入 48 kHz 母带级 DSP 工具箱：`place_seg`、`split_4band`、`morph_lpf_sweep`、`wash_out_tail`、`synth_dj_drums`、`carve_mid_side_pocket`、`apply_ducked_plate_reverb`、`add_atmospheric_echo_loop`、`mono_sub`、`soft_clip`、`true_peak_limiter`、`export_mp3_with_headroom` | `PYTHONPATH=skills/music-mashup-studio/scripts python -c "import dsp_utils"` *（或先 `sys.path.insert(0, "skills/music-mashup-studio/scripts")`）* |
 | [`qa_audit.py`](./skills/music-mashup-studio/scripts/qa_audit.py) | 交付前量化 QA 硬门禁：EBU R128 LUFS / LRA / 精确 4x 真峰值（`<= -0.50 dBTP`）、`0` 削波采样、`corrLR`、`S/M`、`-55 dB` 真带宽、五频段能量、15 秒分段响度、可选双人声重叠门禁（`--vox-a`/`--vox-b`）及 Beat 2&4 拍手校检（`--bpm`） | `python skills/music-mashup-studio/scripts/qa_audit.py final_master.wav --max-tp -0.50 --vox-a voxA.wav --vox-b voxB.wav --bpm 128` |
 
@@ -177,6 +178,7 @@ python skills/music-mashup-studio/scripts/check_env.py
 music-mashup-studio/
 ├── README.md                                        # 英文主文档
 ├── README.zh-CN.md                                  # 简体中文完整文档（当前文件）
+├── CHANGELOG.md                                     # 版本更新日志（v1.0.0 → v1.1.0）
 ├── LICENSE                                          # MIT 开源协议
 ├── requirements.txt                                 # 核心 Python DSP 与分轨依赖清单
 ├── .gitignore                                       # 严格屏蔽所有音频与模型权重文件
@@ -207,7 +209,7 @@ music-mashup-studio/
 
 - **对中英文歌词意境与情绪弧线的自发共鸣仍有局限**：当今前沿多模态大模型已能相当精准地听懂节拍、和声兼容度、频段平衡与音色质感，但对中英文歌词背后的诗意意境、文化记忆以及微妙的情绪起伏，仍缺乏真正发自内心的自发共鸣——为什么两首歌的歌词值得跨越曲风隔空呼应、哪一秒的克制留白比满编合成器更击中人心，依然主要源于人类的音乐直觉。
 - **“人类耳朵在环”的审美把关依然不可替代**：量化门禁（`qa_audit.py`、色度扫描、`< 5 ms` 节拍锁死）只能兜住工程底线，无法替代高阶音乐品鉴——一首 Mashup 究竟像“浑然天成的新歌”还是“生硬拼接的串烧”、过渡段是否喧宾夺主、某句一两个词的人声交叠是否自然动人，依然依赖人类审美与多轮听感反馈。此外，Phase 7 的自动实耳审计要求宿主机 AI 智能体具备原生音频理解能力；在纯文本 Agent 环境下，模型只能跑完量化门禁，需将约 55 秒的分段试听切片交由人类耳朵终审。
-- **偏重 4/4 拍电子舞曲与流行网格**：底鼓线性回归测速、Beat 2 & 4 拍手校验、16 小节 DJ Intro/Outro 范式与手搓俱乐部鼓组，均针对稳定节拍的 **4/4 拍 EDM / Pop / House（`90–150 BPM`）** 深度优化。面对奇数拍（`3/4`、`5/4`、`7/8`）、大幅自由速度（Rubato）的原声/古典演奏、强摇摆爵士或曲中突变变速作品，需要人工拆段微调，无法一键锁拍。
+- **编曲模板偏重 4/4 拍电子舞曲与流行结构**：尽管 `analyze_mashup_pair.py` v1.1.0 已扩展至 `65–180 BPM` 双模式测速（兼容无底鼓钢琴、摇滚、Trap、DnB）并支持局部飘速检测，但 16 小节 DJ Intro/Outro 范式、Beat 2 & 4 拍手校验与手搓俱乐部鼓组仍主要面向 **4/4 拍 EDM / Pop / House** 编排。面对奇数拍（`3/4`、`5/4`、`7/8`）、大幅自由速度（Rubato）的原声/古典演奏、强摇摆爵士或曲中变拍作品，仍需人工拆段微调。
 - **神经网络分轨与时频拉伸存在物理上限**：即便是全 FP32 精度的 `BS-Roformer-1297` 与 `HTDemucs-FT`，在面对极度过压砖墙母带、密集失真吉他与人声频段严重重叠或噪杂现场直录时，仍可能残留轻微串音或混响拖尾；同理，一旦移调幅度超过 **`±3–4 半音`** 或变速超过 **`±12–15%`**，即便启用 Rubber Band R3 Finer（`-F --pitch-hq`）或 FFmpeg WSOLA，人声质感与鼓点瞬态仍会出现不可避免的劣化。
 - **离线确定性代码渲染（而非实时 DAW / 打碟机）**：`dsp_utils.py` 是一套纯离线 **`48 kHz` 立体声 `float32`** Python 渲染管线，不支持加载商业 VST/AU 插件、不提供交互式 DAW 图形轨道界面，也不能用于现场实时打碟。
 - **本地算力门槛与“音源决定上限”**：全 FP32 分轨在 NVIDIA CUDA 显卡或 Apple Silicon MPS 上仅需数十秒，但在纯 CPU 电脑上单曲耗时可达 10–30 分钟以上，且需约 2–4 GB 硬盘存放模型权重并配置 `ffmpeg` / `rubberband-r3`。成品上限同样受制于原始音源品质——高频截断（`~15–16 kHz`）的压缩音源或过渡交叠过深的 DJ-Set 切片，无法凭空无损还原为录音室分轨。
