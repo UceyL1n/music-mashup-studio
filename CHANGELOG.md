@@ -10,6 +10,9 @@ All notable changes to **`music-mashup-studio`** are documented in this file.
 - **16-Bar Sliding-Window Tempo-Drift Detector**: Scans local rhythmic windows (gated against the global energy floor to avoid false alarms on kickless Breakdowns) and classifies each track as `steady`, `slight_drift`, or `tempo_ramp_or_change` with exact local BPM maps.
 - **Bass-Root & Phrase-Anchor Weighted Key + Per-Section Chord Mapping**: Switches to Pop/EDM natural-minor-friendly Sha'ath profiles weighted by low-end bass roots (`48–210 Hz`) and 4-bar phrase downbeats—accurately disambiguating relative major/minor pairs (e.g., `B minor 10A` vs `D major 10B`)—and outputs per-section keys and bar-by-bar major/minor triad progressions (`--section-bars`).
 
+### Documentation
+- Added dedicated bilingual **`Best Use Cases` / `适用场景`** sections to `README.md` and `README.zh-CN.md`.
+
 ### Verified
 - Passed 7/7 synthetic edge-case tests (`Bm` vs `D major`, `75 BPM` Trap, `174 BPM` DnB, `110 BPM` kickless piano, `124→130 BPM` mid-track tempo shift, `.m4a` FFmpeg pipe) and 9 multi-genre real-world audio benchmarks (Progressive House, Pop Dance, Synthpop, Mandopop Live Rock, Midtempo, DJ-set `.webm` / `.aac` slices).
 

@@ -31,6 +31,19 @@ Most AI music tools either generate opaque black-box audio (where you cannot fix
 
 ---
 
+## Best Use Cases
+
+`music-mashup-studio` shines whenever you want **surgical, repeatable, DJ-grade control** over real recorded tracks rather than unpredictable generative audio:
+
+- **Club-Ready Original Mashups & Cross-Genre Blends** — Fuse vocals and instrumentals across EDM, Pop, Rock, or cross-language anthems (e.g., festival Progressive House × Mandopop Rock) into one cohesive song complete with progressive 16-bar DJ Extended Intros & Outros.
+- **High-Fidelity Remakes of Live-Set & Year-End Mix Mashups** — Reconstruct iconic unreleased mashups heard in festival sets or noisy club recordings using clean `20 kHz` studio masters while preserving authentic vocal pickups and transitions.
+- **Extracting Unreleased DJ-Set IDs Into Mixable Extended Mixes** — Pull unreleased IDs out of continuous DJ mixes, un-ramp live tempo slopes (`--timemap`), discard next-track Outro bleed using same-source Drop 2 real drums, and render seamless mix-ready Extended versions.
+- **Dual-Vocal Duets & Orchestral-Bridge Arrangements** — Pair two vocal tracks via 12-semitone symmetric pitch-shift scanning (`-2 / +2 st`), formant-preserved warping (`-3 -F --pitch-hq`), Breakdown midrange headroom carving, and natural 1–2 word lyrical completions.
+- **Forensic Mix Diagnosis & Surgical Audio Polishing** — Audit an existing mashup or DJ edit to pinpoint subtle vocal bleed, half-bar phrasing drift, looped Drop-end crash booms, formant harshness, or LAME MP3 True-Peak overshoots—and fix each defect deterministically in code.
+- **Harmonic Discovery & Automated Creative Pipelines** — Batch-analyze tracks across formats (`.wav/.mp3/.m4a/.aac/.webm`, `65–180 BPM`, bass-weighted relative major/minor keys, per-section chords, tempo-drift detection) to discover high-chemistry pairings or power scheduled daily mashup workflows.
+
+---
+
 ## Listen: 6-Stage Evolution Showcase
 
 Hear how the agent evolved from basic local splicing (Level 1) to extracting two unreleased DJ-set IDs and orchestrating a full harmonic male/female duet mashup (Level 6):
