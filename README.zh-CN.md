@@ -111,16 +111,24 @@ python -m venv .venv-audio
 # Windows PowerShell 激活：.\.venv-audio\Scripts\Activate.ps1
 # macOS / Linux 激活：     source .venv-audio/bin/activate
 
-# 安装 PyTorch（NVIDIA 显卡请按 https://pytorch.org/get-started/locally/ 选择对应 CUDA 版本）
+# 1) 按你的硬件安装 PyTorch（NVIDIA CUDA / Apple MPS / CPU）
+#    请前往 https://pytorch.org/get-started/locally/ 获取对应 CUDA 版本的安装命令
 pip install torch torchaudio
-pip install "audio-separator[gpu]" soundfile scipy numpy
-# （若使用 Apple Silicon MPS 或纯 CPU，改为 pip install audio-separator）
+
+# 2) 安装核心 DSP 与分轨依赖
+pip install -r requirements.txt
+# （NVIDIA 显卡用户可额外执行 `pip install "audio-separator[gpu]"` 以启用 ONNX GPU 加速）
 ```
 
-安装以下命令行工具并确保可在 `PATH` 中调用（或通过环境变量指定）：
-- **`ffmpeg`** — 用于纯时域 WSOLA `atempo`、EBU R128 响度/真峰值检测、320 kbps CBR MP3 导出。
-- **`rubberband-r3`** — 用于 Rubber Band v4 R3 Finer 高精度变速变调（`-3 -F --pitch-hq --window-long --centre-focus`）。
-- **`yt-dlp`** *（可选）* — 仅在你提供合法参考链接需要下载音轨时使用。
+安装必备命令行工具（`ffmpeg` 用于 WSOLA `atempo` / EBU R128 响度质检 / MP3 导出，`rubberband-r3` 用于 v4 R3 Finer 高精度变速变调，`yt-dlp` 为可选）：
+
+| 操作系统 | 安装命令 / 官方获取方式 |
+|---|---|
+| **macOS (Homebrew)** | `brew install ffmpeg rubberband` *（可选：`brew install yt-dlp`）* |
+| **Ubuntu / Debian** | `sudo apt update && sudo apt install -y ffmpeg rubberband-cli` *（可选：`pip install yt-dlp`）* |
+| **Windows** | `winget install Gyan.FFmpeg` *（可选：`winget install yt-dlp.yt-dlp`）* <br> **`rubberband-r3`**：前往 [Breakfast Quay Rubber Band 官网](https://breakfastquay.com/rubberband/) 下载 Windows 预编译 zip，解压其中的 `rubberband-r3.exe`（及随附 DLL）到 `.venv-audio\Scripts\` 或系统 `PATH`（或通过 `$env:RUBBERBAND_BIN` 指定）。*（如果你电脑已安装 UVR5，也可直接复用其自带的 `rubberband` 可执行文件。）* |
+
+> **AI 分轨模型首次自动下载说明**：本仓库不包含体积庞大的模型权重文件。首次运行 `separate_stems.py` 时（需能正常访问 GitHub Releases / Hugging Face），`audio-separator` 会自动下载并缓存 `model_bs_roformer_ep_317_sdr_12.9755.ckpt` 与 `htdemucs_ft.yaml`（约 2–4 GB）至 `~/.audio-separator-models`（或自定义的 `MASHUP_MODELS_DIR`），后续永久离线复用。
 
 可选环境变量覆盖（跨平台零硬编码）：
 ```bash
@@ -170,6 +178,7 @@ music-mashup-studio/
 ├── README.md                                        # 英文主文档
 ├── README.zh-CN.md                                  # 简体中文完整文档（当前文件）
 ├── LICENSE                                          # MIT 开源协议
+├── requirements.txt                                 # 核心 Python DSP 与分轨依赖清单
 ├── .gitignore                                       # 严格屏蔽所有音频与模型权重文件
 ├── docs/
 │   ├── evolution-showcase.md                        # Level 1 → Level 6 六大关卡进化纪实（英文）

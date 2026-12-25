@@ -1,0 +1,11 @@
+# Core DSP & audio I/O (cross-platform)
+numpy>=1.26
+scipy>=1.12
+soundfile>=0.12
+
+# Local neural stem separation
+# Note: Install PyTorch first matching your hardware (CUDA / Apple MPS / CPU):
+#   https://pytorch.org/get-started/locally/
+# For NVIDIA CUDA GPUs, you may additionally install:
+#   pip install "audio-separator[gpu]"
+audio-separator>=0.20

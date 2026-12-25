@@ -111,17 +111,24 @@ python -m venv .venv-audio
 # Activate on Windows PowerShell: .\.venv-audio\Scripts\Activate.ps1
 # Activate on macOS / Linux:      source .venv-audio/bin/activate
 
-# Install PyTorch (CUDA for NVIDIA GPUs, or default for Apple MPS / CPU)
-# See https://pytorch.org/get-started/locally/ for your exact CUDA version
+# 1) Install PyTorch matching your hardware (CUDA / Apple MPS / CPU)
+#    See https://pytorch.org/get-started/locally/ for your exact CUDA wheel
 pip install torch torchaudio
-pip install "audio-separator[gpu]" soundfile scipy numpy
-# (Use `pip install audio-separator` if running on Apple Silicon MPS or CPU)
+
+# 2) Install core DSP & stem-separation packages
+pip install -r requirements.txt
+# (NVIDIA CUDA GPU users: optionally run `pip install "audio-separator[gpu]"` for ONNX GPU acceleration)
 ```
 
-Install the required CLI binaries and ensure they are on `PATH` (or configure env vars below):
-- **`ffmpeg`** — Required for WSOLA `atempo`, EBU R128 loudness/True Peak measurement, and 320 kbps CBR MP3 export.
-- **`rubberband-r3`** — Required for Rubber Band v4 R3 Finer HQ time/pitch warping (`-3 -F --pitch-hq --window-long --centre-focus`).
-- **`yt-dlp`** *(optional)* — Only needed if you ask the agent to pull a permitted reference audio URL.
+Install the required CLI binaries (`ffmpeg` for WSOLA `atempo` / EBU R128 / MP3 export, `rubberband-r3` for v4 R3 Finer HQ time/pitch warping, and optional `yt-dlp`):
+
+| OS | Install Command / Official Download |
+|---|---|
+| **macOS (Homebrew)** | `brew install ffmpeg rubberband` *(optional: `brew install yt-dlp`)* |
+| **Ubuntu / Debian** | `sudo apt update && sudo apt install -y ffmpeg rubberband-cli` *(optional: `pip install yt-dlp`)* |
+| **Windows** | `winget install Gyan.FFmpeg` *(optional: `winget install yt-dlp.yt-dlp`)* <br> **`rubberband-r3`**: Download the official Windows pre-built zip from [Breakfast Quay Rubber Band](https://breakfastquay.com/rubberband/), extract `rubberband-r3.exe` (and bundled DLLs) into `.venv-audio\Scripts\` or your `PATH` (or set `$env:RUBBERBAND_BIN`). *(If you already use UVR5, you can also reuse its bundled `rubberband` binary.)* |
+
+> **AI Stem-Separation Models Auto-Download**: No model weights are stored in Git. On the first run of `separate_stems.py` (with internet access to GitHub Releases / Hugging Face), `audio-separator` automatically downloads and caches `model_bs_roformer_ep_317_sdr_12.9755.ckpt` and `htdemucs_ft.yaml` (~2–4 GB) into `~/.audio-separator-models` (or `MASHUP_MODELS_DIR`) for permanent offline reuse.
 
 Optional environment variable overrides:
 ```bash
@@ -171,6 +178,7 @@ music-mashup-studio/
 ├── README.md                                        # English documentation (this file)
 ├── README.zh-CN.md                                  # 简体中文完整文档
 ├── LICENSE                                          # MIT License
+├── requirements.txt                                 # Core Python DSP & stem-separation dependencies
 ├── .gitignore                                       # Blocks all audio & model weight binaries
 ├── docs/
 │   ├── evolution-showcase.md                        # Deep-dive chronicle of Levels 1 → 6 (EN)
