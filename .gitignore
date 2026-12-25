@@ -1,0 +1,43 @@
+# Copyrighted audio & rendered media (NEVER commit audio files!)
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+*.aac
+*.opus
+*.webm
+*.mp4
+*.mkv
+
+# AI model weights (hundreds of MB to GB; download locally via audio-separator)
+*.ckpt
+*.pth
+*.pt
+*.th
+*.onnx
+*.safetensors
+*.bin
+models/
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv*/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Working / scratch / output artifacts
+scratch/
+renders*/
+audits*/
+outputs*/
+*_sources/
+sep_*/
+warped_*/
+tmp/
+.DS_Store
+Thumbs.db

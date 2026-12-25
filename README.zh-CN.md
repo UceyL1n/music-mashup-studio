@@ -1,0 +1,201 @@
+<div align="center">
+
+<img src="./docs/assets/cover.jpg" alt="Antigravity Music Mashup Studio 封面" width="340" />
+
+# Music Mashup Studio — AI Agent 音乐混音制作技能
+
+**面向 AI 编程智能体的确定性、母带级音乐 Mashup 与 DJ Extended Mix 全流程制作规范与工具套件。**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-22d3ee.svg)](./LICENSE)
+[![Skill Version](https://img.shields.io/badge/Skill-v1.2%20Portable-818cf8.svg)](./skills/music-mashup-studio/SKILL.md)
+[![SoundCloud 作品集](https://img.shields.io/badge/SoundCloud-进化史%20EP%20(4%2F7%20可试听)-ff5500.svg)](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%20--%203.12-34d399.svg)](#2-本地音频工具链配置)
+
+[English](./README.md) | **简体中文**
+
+</div>
+
+---
+
+## 为什么做这个 Skill？
+
+目前大多数 AI 音乐工具要么是不可控的端到端黑盒生成（连一个抢拍的人声字头都无法微调），要么让通用 Coding Agent 凭直觉瞎写几行 `ffmpeg` 脚本——结果往往充斥着人声串音、变调尖锐/闷糊、强行拼接的“串烧割裂感”、削波爆音以及突兀的 Intro/Outro 断层。
+
+**`music-mashup-studio`** 将任意支持 Skill 的 AI Agent（Antigravity、Claude Code、Cursor、Codex 等）转变为一名严守纪律、具备听感自检闭环的 **EDM / Pop Mashup 与 DJ Extended Mix 制作人**，且 **100% 运行在你的本地 GPU/CPU 上**：
+
+- **零黑盒音频生成模型** — 每一个分轨、小节锚点、共振峰保护移调、Mid/Side 人声空腔雕刻与真峰值天花板，均由确定性、可追溯、可微调的 Python + DSP 代码完成。
+- **历经六大渐进关卡的真实耳朵淬炼** — [`SKILL.md`](./skills/music-mashup-studio/SKILL.md) 中的每一条铁律与避坑条款，都诞生于真实人类听感反馈：从 Progressive House 复刻、跨语种华语摇滚混编、噪杂现场 Bootleg 还原，到未发布 DJ-Set ID 剥离加长与双 ID 男女对唱原创 Mashup。
+- **开箱即用的跨平台实战脚本** — 附带 5 个通用 Python 工程脚本（`scripts/`），覆盖环境自检、FP32 神经网络分轨与最小二乘逆增益校准、12 半音逐小节色度移调扫描、零相位母带级 DSP 工具库以及 EBU R128 硬指标 QA 门禁。
+
+---
+
+## 试听：六大关卡进化作品集（SoundCloud）
+
+用耳朵见证 AI 如何从“基础本地剪辑”（Level 1）一步步进化为“拆解 DJ 现场两首未发布 ID 并编排和声级双 ID 男女对唱 Mashup”（Level 6）：
+
+> **SoundCloud 专辑直达**：[**Antigravity Music Mashup Studio — Evolution (Levels 1–6)**](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)
+>
+> *透明说明：全部 6 大关卡共 7 首实测成果中，**4 首已在 SoundCloud 公开试听**（`Level 2B`、`Level 4`、`Level 5`、`Level 6`）。早期 3 首高度还原的商业厂牌复刻曲目（`Level 1`、`Level 2A`、`Level 3`）触发了大厂牌自动音频指纹（Atlantic、Spinnin' Records、RBMG/Def Jam）而被下架。我们尊重版权方，不申诉也不绕过指纹检测；全部 7 首作品的完整工程拆解均记录于 [docs/evolution-showcase.md](./docs/evolution-showcase.md)。*
+
+<div align="center">
+  <img src="./docs/assets/evolution_metrics.png" alt="Level 6 真实声学工程指标实测图" width="100%" />
+</div>
+
+### 六大进化关卡总览
+
+| 关卡 | 挑战命题 | 核心工程与音乐审美突破 | SoundCloud 状态 |
+|---|---|---|---|
+| **Level 1** | 给定原曲基础复刻 | 搭建本地 FP32 `BS-Roformer-1297` 分轨与精确最小二乘逆增益校准流程 | *受厂牌指纹限制* |
+| **Level 2A** | 无素材自寻音源复刻（微调速） | 确立 **“禁止无意人声叠唱”** 与 **“完整 DJ Extended Intro/Outro”** 两大长期铁律 | *受厂牌指纹限制* |
+| **Level 2B** | 跨速跨调高难复刻 | 揪出 Rubber Band `-q` 导致的发虚水声，确立 **`-3 -F --pitch-hq --centre-focus`** 黄金参数 | [可试听](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
+| **Level 3** | 噪杂现场录像 Bootleg 复刻 | 克服现场底噪，保留灵动人声叹词与气口，确立“禁止 Outro 末尾突兀惊吓人声”规范 | *受厂牌指纹限制* |
+| **Level 4** | 零参考跨语种/跨曲风命题创作 | 确立 **“一首歌整体感”**、**“纯净单基底 Drop”**；放弃过度 `deverb`，用分段 **FFmpeg WSOLA `atempo`** 挽救真人乐队变速漂移人声 | [可试听](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
+| **Level 5** | 开放式未发布 DJ-Set ID 创作 | 彻底根治 **Drop 尾音爆炸小节循环重音**，建立 `< 5 ms` 真 Beat 1 对拍与递进式 DJ Intro | [可试听](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
+| **Level 6** | 双 ID 男女对唱原创 Mashup | 剥离 DJ-Set 两首未发布 ID，完成 **12 半音逐小节色度扫描 (`d=+4 → -2/+2 st`)**、精确四频段无缝过渡、管弦过渡段中频动态让位、用 Drop 2 自身真实鼓组消除串歌及严格踩拍氛围回声淡出 | [可试听](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
+
+查看每一关的详细听感痛点、声学定位过程与改版前后实测数据：**[docs/evolution-showcase.md](./docs/evolution-showcase.md)**。
+
+---
+
+## 核心设计理念
+
+### 四条不可违背的长期制作铁律
+1. **完整、丰富、可供 DJ 接歌的 Extended Intro & Outro** — 绝不直接交付被切秃的电台版或混音集残段。渐进式构筑 16 小节 Intro；独听排查 DJ-Set Post-Drop 是否已提前串入下一首歌；优先从已去人声的 Drop 2 自身剥离真实鼓组构造 100% 音色同源的 Outro；绝不循环 Drop 末尾的 Crash 爆发小节；绝不在 Outro 末尾稀疏鼓点上放置突兀人声或孤立音效。
+2. **严禁无意人声叠唱（附歌词完整性例外）** — 硬控双人声意外重叠 `0.0 ms`（`>-28 dB`），但允许真正提升听感的男女对唱呼应，以及 **1–2 个词的自然收尾**（`~0.5–0.9s`），绝不为了机械追求零重叠而将整句歌词拦腰斩断。
+3. **一首歌的整体审美凝聚力与人声鲜活度** — Mashup 听起来必须像“一首浑然天成的新编作品”，绝不能像硬切拼接的“DJ 串烧”。在不破坏节拍的前提下，尽可能保留富有感染力的原唱气口、呐喊与 Rap 段落。
+4. **纯净单基底 Drop** — Drop 段落只以**一首曲子**作为主伴奏基底，绝不让两首歌的主旋律合成器/吉他 Solo 在中频打架；把第二首歌的特色乐器（原声吉他、管弦弦乐、钢琴）留给 Intro、Breakdown、Build-Up 与 Outro 制造惊艳反差。
+
+### 七阶段标准生产流水线
+```text
+Phase 1: 音源体检与频宽审计（-55 dB 真带宽、立体声 S/M、原曲盲听）
+   │
+Phase 2: 声学节拍与 12 半音色度扫描（线性回归真 BPM + 对称 ±st 和声锁定）
+   │
+Phase 3: 候选调性与微移位 A/B 盲听（15–20 秒小样实耳定夺）
+   │
+Phase 4: 本地 GPU 分轨与分场景引擎拉伸（FP32 BS-Roformer + WSOLA / R3 -F / --window-long）
+   │
+Phase 5: 克制发烧混音、过渡段动态余量控制与 Mid/Side 人声空腔雕刻
+   │
+Phase 6: 极低频单声道 + 软削波 + 4x 真峰值限制母带（WAV 与 MP3 均 <= -0.50 dBTP）
+   │
+Phase 7: 量化 QA 硬门禁 + 全曲重叠分段真实耳检（全绿方可交付）
+```
+
+---
+
+## 快速上手
+
+### 1. 将本 Skill 安装到你的 AI Agent
+
+克隆本仓库，并将 `skills/music-mashup-studio/` 目录放入对应智能体的 Skills 路径：
+
+```bash
+git clone https://github.com/UceyL1n/music-mashup-studio.git
+```
+
+| 智能体 / IDE | 全局安装路径 | 项目级安装路径 |
+|---|---|---|
+| **Antigravity** | `~/.gemini/config/skills/music-mashup-studio/` | `.agents/skills/music-mashup-studio/` |
+| **Claude Code** | `~/.claude/skills/music-mashup-studio/` | `.claude/skills/music-mashup-studio/` |
+| **Cursor / Codex / 通用 Skills** | `~/.agents/skills/music-mashup-studio/` | `.agents/skills/music-mashup-studio/` |
+
+*（Windows 用户使用 Antigravity 时，直接把 `skills\music-mashup-studio` 文件夹复制到 `C:\Users\<你的用户名>\.gemini\config\skills\music-mashup-studio` 即可自动识别。）*
+
+### 2. 本地音频工具链配置
+
+创建独立的 Python 3.10–3.12 虚拟环境并安装核心依赖：
+
+```bash
+python -m venv .venv-audio
+# Windows PowerShell 激活：.\.venv-audio\Scripts\Activate.ps1
+# macOS / Linux 激活：     source .venv-audio/bin/activate
+
+# 安装 PyTorch（NVIDIA 显卡请按 https://pytorch.org/get-started/locally/ 选择对应 CUDA 版本）
+pip install torch torchaudio
+pip install "audio-separator[gpu]" soundfile scipy numpy
+# （若使用 Apple Silicon MPS 或纯 CPU，改为 pip install audio-separator）
+```
+
+安装以下命令行工具并确保可在 `PATH` 中调用（或通过环境变量指定）：
+- **`ffmpeg`** — 用于纯时域 WSOLA `atempo`、EBU R128 响度/真峰值检测、320 kbps CBR MP3 导出。
+- **`rubberband-r3`** — 用于 Rubber Band v4 R3 Finer 高精度变速变调（`-3 -F --pitch-hq --window-long --centre-focus`）。
+- **`yt-dlp`** *（可选）* — 仅在你提供合法参考链接需要下载音轨时使用。
+
+可选环境变量覆盖（跨平台零硬编码）：
+```bash
+# macOS / Linux (bash / zsh)
+export MASHUP_MODELS_DIR="/path/to/audio-models"   # 模型缓存目录，默认 ~/.audio-separator-models
+export FFMPEG_BIN="/path/to/ffmpeg"                # 未设置时自动从 PATH 查找
+export RUBBERBAND_BIN="/path/to/rubberband-r3"     # 未设置时自动从 PATH 查找
+```
+```powershell
+# Windows PowerShell
+$env:MASHUP_MODELS_DIR = "D:\audio-models"
+$env:FFMPEG_BIN        = "C:\path\to\ffmpeg.exe"
+$env:RUBBERBAND_BIN    = "C:\path\to\rubberband-r3.exe"
+```
+
+运行环境自检脚本验证就绪状态：
+```bash
+python skills/music-mashup-studio/scripts/check_env.py
+```
+
+---
+
+## 附带通用工程脚本一览
+
+所有脚本均位于 [`skills/music-mashup-studio/scripts/`](./skills/music-mashup-studio/scripts/)，既可由 AI Agent 全自动调用，也可手动在命令行执行：
+
+| 脚本 | 核心能力 | 命令示例（仓库根目录执行） |
+|---|---|---|
+| [`check_env.py`](./skills/music-mashup-studio/scripts/check_env.py) | 自动探测 Python、PyTorch 硬件后端（CUDA/MPS/CPU）、依赖库、`ffmpeg`、`rubberband-r3` 与已缓存 AI 模型（支持 `--json`） | `python skills/music-mashup-studio/scripts/check_env.py --models-dir ./models` |
+| [`separate_stems.py`](./skills/music-mashup-studio/scripts/separate_stems.py) | 全 FP32 精度 `BS-Roformer-1297`（`overlap=8`）人声/伴奏分离 + 最小二乘精确逆增益校准（`residual <= -28 dB`），可选 `--four-stem` 仅对纯伴奏跑 `HTDemucs-FT` 四轨分离 | `python skills/music-mashup-studio/scripts/separate_stems.py raw.wav --out-dir ./stems --tag track_a --four-stem` |
+| [`analyze_mashup_pair.py`](./skills/music-mashup-studio/scripts/analyze_mashup_pair.py) | 底鼓上升沿线性回归真 BPM 测算（FFT 自相关）、Krumhansl-Schmuckler + Camelot 调性识别、全曲 12 半音逐小节色度移调扫描（`d = sB - sA`）并推荐最小对称 `±st` 方案 | `python skills/music-mashup-studio/scripts/analyze_mashup_pair.py track_a.wav track_b.wav` |
+| [`dsp_utils.py`](./skills/music-mashup-studio/scripts/dsp_utils.py) | 可导入 48 kHz 母带级 DSP 工具箱：`place_seg`、`split_4band`、`morph_lpf_sweep`、`wash_out_tail`、`synth_dj_drums`、`carve_mid_side_pocket`、`apply_ducked_plate_reverb`、`add_atmospheric_echo_loop`、`mono_sub`、`soft_clip`、`true_peak_limiter`、`export_mp3_with_headroom` | `PYTHONPATH=skills/music-mashup-studio/scripts python -c "import dsp_utils"` *（或先 `sys.path.insert(0, "skills/music-mashup-studio/scripts")`）* |
+| [`qa_audit.py`](./skills/music-mashup-studio/scripts/qa_audit.py) | 交付前量化 QA 硬门禁：EBU R128 LUFS / LRA / 精确 4x 真峰值（`<= -0.50 dBTP`）、`0` 削波采样、`corrLR`、`S/M`、`-55 dB` 真带宽、五频段能量、15 秒分段响度、可选双人声重叠门禁（`--vox-a`/`--vox-b`）及 Beat 2&4 拍手校检（`--bpm`） | `python skills/music-mashup-studio/scripts/qa_audit.py final_master.wav --max-tp -0.50 --vox-a voxA.wav --vox-b voxB.wav --bpm 128` |
+
+### 可选协同生态 Skill（优雅降级）
+本 Skill **100% 独立可用**；如果你同时安装了以下开源 Skill，可自动形成协同增强：
+- `camelot-wheel` — 快速 Camelot / Open Key 调性换算与 DJ Set 和声排歌
+- `sound-design` — 按调性程序化合成过渡 FX（Riser、Reverse Swoosh、Swell）
+- `audio-mixing-mastering` — 广播与各流媒体平台精细响度规范参考
+
+---
+
+## 仓库目录结构
+
+```text
+music-mashup-studio/
+├── README.md                                        # 英文主文档
+├── README.zh-CN.md                                  # 简体中文完整文档（当前文件）
+├── LICENSE                                          # MIT 开源协议
+├── .gitignore                                       # 严格屏蔽所有音频与模型权重文件
+├── docs/
+│   ├── evolution-showcase.md                        # Level 1 → Level 6 六大关卡进化纪实
+│   └── assets/
+│       ├── cover.jpg                                # 进化作品集 EP 封面
+│       └── evolution_metrics.png                    # Level 6 真实声学工程指标实测图
+└── skills/
+    └── music-mashup-studio/
+        ├── SKILL.md                                 # 核心 Agent Skill 规范（v1.2 便携版）
+        ├── references/
+        │   └── dsp-and-troubleshooting.md           # 深度 DSP 算法、CLI 参数与声学排错手册
+        └── scripts/
+            ├── check_env.py
+            ├── separate_stems.py
+            ├── analyze_mashup_pair.py
+            ├── dsp_utils.py
+            └── qa_audit.py
+```
+
+---
+
+## 版权声明与适用边界
+
+- **零版权音频与模型权重分发**：本仓库**仅包含** Skill 规范文档、无版权可视化图表与开源 DSP 辅助脚本，绝不包含任何商业歌曲音频、分轨素材或神经网络权重文件。
+- **使用说明**：本项目面向个人 DJ 混音练习、音频信号处理教学研究，以及对你拥有合法授权的音源进行的二次创作。如公开发布衍生混音作品，请自觉遵守各音乐平台版权规则。
+
+## 开源协议
+
+基于 [MIT License](./LICENSE) 开源 — Copyright (c) 2026 UceyL1n。

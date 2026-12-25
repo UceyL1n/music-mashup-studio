@@ -1,0 +1,202 @@
+<div align="center">
+
+<img src="./docs/assets/cover.jpg" alt="Antigravity Music Mashup Studio Cover" width="340" />
+
+# Music Mashup Studio — AI Agent Skill
+
+**Deterministic, studio-grade music mashup & DJ Extended Mix production workflow for AI coding agents.**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-22d3ee.svg)](./LICENSE)
+[![Skill Version](https://img.shields.io/badge/Skill-v1.2%20Portable-818cf8.svg)](./skills/music-mashup-studio/SKILL.md)
+[![Audio Showcase](https://img.shields.io/badge/SoundCloud-Evolution%20EP%20(4%2F7%20Live)-ff5500.svg)](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%20--%203.12-34d399.svg)](#2-local-audio-toolchain-setup)
+
+**English** | [简体中文](./README.zh-CN.md)
+
+</div>
+
+---
+
+## Why This Skill Exists
+
+Most AI music tools either generate opaque black-box audio (where you cannot fix a single off-beat vocal syllable) or leave general-purpose coding agents guessing blindly with raw `ffmpeg` scripts—producing vocal bleed, chipmunk formants, abrupt DJ-medley cuts, clipped True Peaks, and jarring Intro/Outro seams.
+
+**`music-mashup-studio`** turns an AI agent (Antigravity, Claude Code, Cursor, Codex, etc.) into a disciplined, ear-audited **EDM / Pop Mashup & DJ Extended Mix Producer** running **100% locally** on your own GPU or CPU:
+
+- **Zero black-box generative audio** — Every stem, bar anchor, formant-preserved pitch shift, Mid/Side vocal pocket, and True Peak ceiling is written as deterministic, inspectable Python + DSP code.
+- **Forged through 6 progressive real-world levels** — Every rule in [`SKILL.md`](./skills/music-mashup-studio/SKILL.md) was earned from real human-ear critiques across progressive house remakes, cross-genre Mandopop-rock blends, live club bootlegs, DJ-set unreleased ID extractions, and dual-ID male/female duet mashups.
+- **Ready-to-run cross-platform toolkit** — Ships with 5 standalone Python scripts (`scripts/`) for environment checks, FP32 stem separation with least-squares gain calibration, 12-semitone harmonic shift scanning, phase-pure studio DSP utilities, and EBU R128 hard QA gates.
+
+---
+
+## Listen: 6-Stage Evolution Showcase
+
+Hear how the agent evolved from basic local splicing (Level 1) to extracting two unreleased DJ-set IDs and orchestrating a full harmonic male/female duet mashup (Level 6):
+
+> **SoundCloud EP**: [**Antigravity Music Mashup Studio — Evolution (Levels 1–6)**](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution)
+>
+> *Transparency note: **4 of 7 tracks are publicly streamable** (`Level 2B`, `Level 4`, `Level 5`, `Level 6`). Three early exact remakes (`Level 1`, `Level 2A`, `Level 3`) were automatically restricted by major-label Content ID (Atlantic, Spinnin' Records, RBMG/Def Jam). We respect rights holders and do not attempt to evade Content ID; the full engineering breakdowns of all 7 tracks across Levels 1–6 are documented in [docs/evolution-showcase.md](./docs/evolution-showcase.md).*
+
+<div align="center">
+  <img src="./docs/assets/evolution_metrics.png" alt="Verified Acoustic Engineering Metrics" width="100%" />
+</div>
+
+### Evolution at a Glance
+
+| Stage | Challenge Type | Key Engineering & Aesthetic Breakthrough | SoundCloud |
+|---|---|---|---|
+| **Level 1** | Local Stem Remake | Built local FP32 `BS-Roformer-1297` GPU pipeline & exact inverse-gain calibration | *Restricted (Atlantic)* |
+| **Level 2A** | Self-Sourced Remake (Low Shift) | Established **Zero Unintentional Vocal Overlap** & **DJ Extended Intro/Outro** rules | *Restricted (Spinnin')* |
+| **Level 2B** | Large Tempo & Pitch Shift Remake | Eliminated Rubber Band `-q` hollow blur via **`-3 -F --pitch-hq --centre-focus`** | [Live](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
+| **Level 3** | Noisy Live-Set Bootleg Remake | Rescued live club recording, preserved expressive vocal pickups, banned late-Outro jump-scares | *Restricted (Def Jam)* |
+| **Level 4** | Zero-Reference Cross-Genre Mashup | Solved **One-Song Cohesion**, **Pure Single-Foundation Drops**, and per-section **FFmpeg WSOLA `atempo`** for drifting live-band vocals (no over-`deverb` collapse!) | [Live](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
+| **Level 5** | Open-Ended Unreleased DJ-Set ID Mashup | Uncovered **Drop-end crash-boom looping bug**, enforced `< 5 ms` True Beat 1 lock & progressive DJ Extended Intros | [Live](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
+| **Level 6** | Dual-ID Male/Female Duet Mashup | Extracted two unreleased DJ-set IDs with **12-semitone chroma scan (`d=+4 → -2/+2 st`)**, Breakdown Midrange headroom carving, bit-exact 4-band stitching, same-source Drop 2 real-drum Outro & beat-locked atmospheric echo fade-out | [Live](https://soundcloud.com/uceyl1n/sets/antigravity-mashup-evolution) |
+
+Read the complete story, human-ear critique logs, and before/after forensic metrics in **[docs/evolution-showcase.md](./docs/evolution-showcase.md)**.
+
+---
+
+## Core Design Principles
+
+### The 4 Permanent Standing Rules
+1. **Complete, Rich, DJ-Mixable Extended Intro & Outro** — Never leave clipped radio/set edges. Build progressive 16-bar Intros, verify zero DJ-set next-track bleed in Outros, extract same-source real drums from vocal-stripped Drop 2 when needed, never loop Drop-end crash bars, and never put isolated jump-scare vocals/FX over fading Outro drums.
+2. **Zero Unintentional Vocal Overlap (With Lyrical-Integrity Exception)** — Enforce `0.0 ms` accidental dual-vocal clash (`>-28 dB`), while allowing intentional male/female call-and-response duets and natural 1–2 word phrase completions (`~0.5–0.9s`) rather than awkwardly chopping a singer mid-sentence.
+3. **One-Song Aesthetic Cohesion & Expressive Vocal Richness** — A mashup must breathe as *one unified track*, never a stitched DJ medley. Keep natural breaths, pickups, and vocal attitude intact whenever they lock tightly on the beat.
+4. **Pure Single-Foundation Drops** — Give Drops **one** clean Instrumental foundation so competing synth leads/guitars never fight in the midrange; reserve secondary-song instruments (strings, acoustic guitars, pianos) for Intros, Breakdowns, Build-Ups, and Outros.
+
+### The 7-Phase Production Pipeline
+```text
+Phase 1: Source & Bandwidth Audit (-55 dB cutoff, stereo S/M, raw ear listen)
+   │
+Phase 2: Forensic Timing & 12-Semitone Chroma Scan (linear BPM regression + symmetric ±st lock)
+   │
+Phase 3: Micro-Placement A/B Audition (15–20s vocal-over-inst key/BPM/offset shootouts)
+   │
+Phase 4: GPU Separation & Engine-Matched Warping (FP32 BS-Roformer + WSOLA / R3 -F / --window-long)
+   │
+Phase 5: Restrained Mixing, Breakdown Headroom & Mid/Side Vocal Pocket Carving
+   │
+Phase 6: Sub-Mono + Soft-Clip + 4x True-Peak Mastering (WAV & MP3 <= -0.50 dBTP)
+   │
+Phase 7: Hard Quantitative QA Gate + Full-Track Overlapping Slice Ear Audit
+```
+
+---
+
+## Quick Start
+
+### 1. Install the Skill for Your AI Agent
+
+Clone this repository and copy `skills/music-mashup-studio/` into your agent's skill directory:
+
+```bash
+git clone https://github.com/UceyL1n/music-mashup-studio.git
+```
+
+| Agent / IDE | Global Install Path | Project-Local Path |
+|---|---|---|
+| **Antigravity** | `~/.gemini/config/skills/music-mashup-studio/` | `.agents/skills/music-mashup-studio/` |
+| **Claude Code** | `~/.claude/skills/music-mashup-studio/` | `.claude/skills/music-mashup-studio/` |
+| **Cursor / Codex / Open Skills** | `~/.agents/skills/music-mashup-studio/` | `.agents/skills/music-mashup-studio/` |
+
+*(On Windows PowerShell, copy `skills\music-mashup-studio` into `%USERPROFILE%\.gemini\config\skills\music-mashup-studio` for Antigravity.)*
+
+### 2. Local Audio Toolchain Setup
+
+Create an isolated Python 3.10–3.12 virtual environment and install dependencies:
+
+```bash
+python -m venv .venv-audio
+# Activate on Windows PowerShell: .\.venv-audio\Scripts\Activate.ps1
+# Activate on macOS / Linux:      source .venv-audio/bin/activate
+
+# Install PyTorch (CUDA for NVIDIA GPUs, or default for Apple MPS / CPU)
+# See https://pytorch.org/get-started/locally/ for your exact CUDA version
+pip install torch torchaudio
+pip install "audio-separator[gpu]" soundfile scipy numpy
+# (Use `pip install audio-separator` if running on Apple Silicon MPS or CPU)
+```
+
+Install the required CLI binaries and ensure they are on `PATH` (or configure env vars below):
+- **`ffmpeg`** — Required for WSOLA `atempo`, EBU R128 loudness/True Peak measurement, and 320 kbps CBR MP3 export.
+- **`rubberband-r3`** — Required for Rubber Band v4 R3 Finer HQ time/pitch warping (`-3 -F --pitch-hq --window-long --centre-focus`).
+- **`yt-dlp`** *(optional)* — Only needed if you ask the agent to pull a permitted reference audio URL.
+
+Optional environment variable overrides:
+```bash
+# macOS / Linux (bash / zsh)
+export MASHUP_MODELS_DIR="/path/to/audio-models"   # Defaults to ~/.audio-separator-models
+export FFMPEG_BIN="/path/to/ffmpeg"                # Auto-detected from PATH if unset
+export RUBBERBAND_BIN="/path/to/rubberband-r3"     # Auto-detected from PATH if unset
+```
+```powershell
+# Windows PowerShell
+$env:MASHUP_MODELS_DIR = "D:\audio-models"
+$env:FFMPEG_BIN        = "C:\path\to\ffmpeg.exe"
+$env:RUBBERBAND_BIN    = "C:\path\to\rubberband-r3.exe"
+```
+
+Verify everything is ready:
+```bash
+python skills/music-mashup-studio/scripts/check_env.py
+```
+
+---
+
+## Bundled Scripts Reference
+
+All scripts live in [`skills/music-mashup-studio/scripts/`](./skills/music-mashup-studio/scripts/) and can be invoked directly by your AI agent or manually from the terminal:
+
+| Script | Purpose | Example Usage (from repo root) |
+|---|---|---|
+| [`check_env.py`](./skills/music-mashup-studio/scripts/check_env.py) | Verifies Python, PyTorch device (CUDA/MPS/CPU), packages, `ffmpeg`, `rubberband-r3`, and cached AI models (`--json` supported) | `python skills/music-mashup-studio/scripts/check_env.py --models-dir ./models` |
+| [`separate_stems.py`](./skills/music-mashup-studio/scripts/separate_stems.py) | Runs full FP32 `BS-Roformer-1297` (`overlap=8`) with exact least-squares gain calibration (`residual <= -28 dB`), plus optional `--four-stem` (`HTDemucs-FT`, `shifts=2`) strictly on vocal-stripped instrumentals | `python skills/music-mashup-studio/scripts/separate_stems.py raw.wav --out-dir ./stems --tag track_a --four-stem` |
+| [`analyze_mashup_pair.py`](./skills/music-mashup-studio/scripts/analyze_mashup_pair.py) | Linear kick-edge BPM regression (FFT autocorrelation), Krumhansl-Schmuckler + Camelot key detection, and full-track 12-semitone bar-by-bar chroma shift scan (`d = sB - sA`) with symmetric `±st` suggestions | `python skills/music-mashup-studio/scripts/analyze_mashup_pair.py track_a.wav track_b.wav` |
+| [`dsp_utils.py`](./skills/music-mashup-studio/scripts/dsp_utils.py) | Importable 48 kHz studio DSP library: `place_seg`, `split_4band`, `morph_lpf_sweep`, `wash_out_tail`, `synth_dj_drums`, `carve_mid_side_pocket`, `apply_ducked_plate_reverb`, `add_atmospheric_echo_loop`, `mono_sub`, `soft_clip`, `true_peak_limiter`, `export_mp3_with_headroom` | `PYTHONPATH=skills/music-mashup-studio/scripts python -c "import dsp_utils"` *(or `sys.path.insert(0, "skills/music-mashup-studio/scripts")`)* |
+| [`qa_audit.py`](./skills/music-mashup-studio/scripts/qa_audit.py) | Hard delivery QA gate: EBU R128 LUFS / LRA / exact 4x True Peak (`<= -0.50 dBTP`), `0` clipped samples, `corrLR`, `S/M`, `-55 dB` bandwidth, 5-band balance, 15s section RMS, optional `--vox-a`/`--vox-b` overlap gate, and optional `--bpm` Beat 2 & 4 clap check | `python skills/music-mashup-studio/scripts/qa_audit.py final_master.wav --max-tp -0.50 --vox-a voxA.wav --vox-b voxB.wav --bpm 128` |
+
+### Optional Companion Skills
+`music-mashup-studio` works **100% standalone**, and automatically unlocks enhanced ecosystem helpers if installed alongside:
+- `camelot-wheel` — Instant Camelot / Open Key lookup & harmonic set ordering
+- `sound-design` — Key-tuned procedural risers, reverse swooshes, and transition FX
+- `audio-mixing-mastering` — Deep broadcast/streaming loudness & platform QA specifications
+
+---
+
+## Repository Structure
+
+```text
+music-mashup-studio/
+├── README.md                                        # English documentation (this file)
+├── README.zh-CN.md                                  # 简体中文完整文档
+├── LICENSE                                          # MIT License
+├── .gitignore                                       # Blocks all audio & model weight binaries
+├── docs/
+│   ├── evolution-showcase.md                        # Deep-dive chronicle of Levels 1 → 6
+│   └── assets/
+│       ├── cover.jpg                                # Showcase EP cover art
+│       └── evolution_metrics.png                    # Verified Level 6 acoustic engineering proof
+└── skills/
+    └── music-mashup-studio/
+        ├── SKILL.md                                 # Core Agent Skill specification (v1.2 Portable)
+        ├── references/
+        │   └── dsp-and-troubleshooting.md           # Deep DSP math, CLI flags & forensic pitfall guide
+        └── scripts/
+            ├── check_env.py
+            ├── separate_stems.py
+            ├── analyze_mashup_pair.py
+            ├── dsp_utils.py
+            └── qa_audit.py
+```
+
+---
+
+## Legal Notice & Non-Goals
+
+- **No Copyrighted Media or Model Weights**: This repository contains **only** skill specifications, documentation, royalty-free visualization assets, and open-source DSP helper scripts. No commercial recordings, stems, or pre-trained neural network checkpoints are distributed here.
+- **Intended Use**: Personal DJ practice edits, academic audio-engineering research, and remix workflows using audio files you own or have permission to process. Users are solely responsible for respecting copyright and platform policies when sharing derivative mixes.
+
+## License
+
+Released under the [MIT License](./LICENSE) — Copyright (c) 2026 UceyL1n.
