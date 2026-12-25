@@ -193,6 +193,19 @@ music-mashup-studio/
 
 ---
 
+## Limitations & Known Trade-offs
+
+While `music-mashup-studio` eliminates most mechanical failure modes of AI-assisted audio editing, it has clear artistic, technical, and operational boundaries:
+
+- **Limited Spontaneous Resonance with Lyrical Imagery & Emotional Arcs**: Frontier multimodal models can increasingly parse beats, harmonic compatibility, vocal timbre, and mix balance—yet their spontaneous emotional resonance with the poetic imagery of Chinese/English lyrics, cultural nostalgia, and subtle narrative arcs remains fundamentally limited. Deciding *why* two songs' lyrics speak to each other across genres, or when a moment of restraint hits harder than a full synth swell, still originates primarily from human musical intuition.
+- **Human-in-the-Loop Taste Remains Essential**: Quantitative QA gates (`qa_audit.py`, chroma shift scans, `< 5 ms` beat-grid checks) catch engineering errors, not artistic nuance. High-level calls—whether a mashup feels like *one unified track* rather than a jarring medley, whether a Breakdown crowds the Drop, or whether a 1-word vocal overlap enhances a duet—still rely on human listening and iterative feedback. In addition, Phase 7's direct ear-audit requires an AI runtime with native audio input; text-only agent runtimes must hand off the ~55s review slices to human ears.
+- **4/4 Electronic & Pop Grid Bias**: The BPM linear regression, Beat 2 & 4 clap checks, 16-bar DJ Intro/Outro structure, and handcrafted club drum synthesizer are tailored to steady **4/4 EDM / Pop / House tracks (`90–150 BPM`)**. Odd time signatures (`3/4`, `5/4`, `7/8`), heavily rubato acoustic/classical recordings, swing-heavy jazz, or mid-song tempo/meter shifts require manual sectioning rather than one-click alignment.
+- **Physical Ceilings of Neural Separation & Warping**: Even FP32 `BS-Roformer-1297` and `HTDemucs-FT` cannot cleanly isolate heavily brickwalled mixes, dense distorted guitars colliding with lead vocals, or noisy live room recordings without leaving residual bleed or phase artifacts. Likewise, extreme pitch shifts beyond **`±3–4 semitones`** or tempo stretches beyond **`±12–15%`** inevitably soften transients and alter vocal timbre, even with Rubber Band R3 Finer (`-F --pitch-hq`) or FFmpeg WSOLA.
+- **Offline Script Pipeline (Not a Real-Time DAW / DJ Deck)**: `dsp_utils.py` operates strictly as an offline **`48 kHz` stereo `float32`** Python rendering pipeline. It does not host VST/AU plugins, provide an interactive DAW timeline GUI, or support real-time live DJ performance.
+- **Local Compute & Source-Quality Dependency**: Full FP32 GPU stem separation runs in seconds to a minute on CUDA GPUs or Apple Silicon MPS, but can take 10–30+ minutes per track on CPU-only machines and requires ~2–4 GB of disk space for model weights plus external CLI tools (`ffmpeg`, `rubberband-r3`). Final fidelity is also bounded by source quality—bandwidth-capped (`~15–16 kHz`) rips or heavily blended DJ-set transitions cannot be magically restored to lossless studio stems.
+
+---
+
 ## Legal Notice & Non-Goals
 
 - **No Copyrighted Media or Model Weights**: This repository contains **only** skill specifications, documentation, royalty-free visualization assets, and open-source DSP helper scripts. No commercial recordings, stems, or pre-trained neural network checkpoints are distributed here.
